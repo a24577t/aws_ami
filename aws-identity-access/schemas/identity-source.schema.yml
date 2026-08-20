@@ -1,0 +1,39 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "External identity-source integration metadata"
+description: >-
+  Desired configuration for the console-only identity-source controls
+  (docs/architecture 07: manual does not mean unmanaged). Records intent and
+  integration metadata — never secrets, SCIM tokens, or SAML certificates.
+type: object
+additionalProperties: false
+required: [schema_version, name, provider, owner]
+properties:
+  schema_version: { const: 1 }
+  name:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+    description: "Must equal the filename (without .yml)."
+  provider: { enum: [okta, active-directory] }
+  owner: { type: string, minLength: 1 }
+  saml:
+    type: object
+    additionalProperties: false
+    properties:
+      status: { enum: [enabled, disabled] }
+      configured_via: { const: console }
+      metadata_exchange: { type: string, description: "Where/how IdP metadata is exchanged — procedure reference, never the metadata itself." }
+  scim:
+    type: object
+    additionalProperties: false
+    properties:
+      provisioning: { enum: [enabled, disabled] }
+      token_rotation: { const: manual }
+      group_filter:
+        type: string
+        description: "Which IdP groups are provisioned into Identity Center (naming convention)."
+  mfa_policy:
+    enum: [context-aware, always-on, disabled]
+    description: "Console-only control; verified per identity-source/verification.yml."
+  group_naming_convention:
+    type: string
+    description: "IdP-side naming convention for AWS-bound groups."

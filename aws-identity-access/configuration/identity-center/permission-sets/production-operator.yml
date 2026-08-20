@@ -1,0 +1,27 @@
+# Production operations WITHOUT administrator authority. Short session, bounded
+# by a customer-managed boundary deployed to every assigned account.
+# Anything beyond this ceiling is an elevation -> aws-privileged-access.
+schema_version: 1
+name: production-operator
+description: >-
+  Operate production workloads: observe, restart, scale, run approved automation.
+  Bounded by production-operator-ceiling; no identity, network, or data-destructive authority.
+owner: sre-leadership
+session_duration: PT1H
+managed_policies:
+  - arn:aws:iam::aws:policy/ReadOnlyAccess
+permission_boundary: production-operator-ceiling
+inline_policy:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: OperateWorkloads
+      Effect: Allow
+      Action:
+        - ecs:UpdateService
+        - ecs:StopTask
+        - application-autoscaling:*
+        - ssm:StartSession
+        - ssm:SendCommand
+        - cloudwatch:PutMetricAlarm
+        - cloudwatch:SetAlarmState
+      Resource: "*"

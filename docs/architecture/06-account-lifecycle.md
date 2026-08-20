@@ -16,25 +16,37 @@ The repository contains the account regardless of lifecycle stage:
 ```text
 accounts/
 └── production-payments/
-    └── account.tfvars
+    └── account.yml
 ```
 
 Before vending, configuration represents lifecycle state:
 
-```hcl
-account_name = "production-payments"
-account_id   = null
-status       = "requested"
+```yaml
+account_name: production-payments
+account_id: null
+status: requested
 ```
 
 After vending completes and the write-back merges:
 
-```hcl
-account_id = "123456789012"
-status     = "active"
+```yaml
+account_id: "123456789012"
+status: active
 ```
 
-Downstream consumers MUST tolerate `status = "requested"` entries (no `account_id` yet).
+Downstream consumers MUST tolerate `status: requested` entries (no `account_id` yet).
+
+## Deferred references (resolved)
+
+A downstream reference to a `status: requested` account is **valid but deployment-deferred**
+([RD-08](./11-decision-register.md#rd-08)):
+
+- **Schema/CI:** pass — optionally warn. Only names **absent** from the organization inventory
+  fail ([RD-06](./11-decision-register.md#rd-06)).
+- **Plan/deployment:** omit or explicitly defer account-targeted resources; the account has no
+  resolvable deployment target yet.
+- **Activation:** the merged `account_id` write-back makes deployment eligible.
+- A consumer that requires immediate resolution MUST report **"deferred"**, never **"invalid"**.
 
 ## Account-ID write-back (resolved)
 
@@ -51,7 +63,7 @@ AWS returns account ID
 automation creates branch
       │
       ▼
-updates account.tfvars
+updates account.yml
       │
       ▼
 opens PR + evidence

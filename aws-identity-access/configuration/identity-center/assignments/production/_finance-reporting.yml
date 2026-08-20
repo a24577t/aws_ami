@@ -1,0 +1,15 @@
+# Multi-account scope: the SAME access granted across explicitly named
+# accounts in one reviewable file. ILLUSTRATIVE extension of the per-account
+# layout — pending disposition (REVIEW.md Q2). Underscore prefix marks
+# non-account-named assignment files.
+schema_version: 1
+scope: accounts
+ou: production
+accounts:
+  - production-payments
+  - production-fulfillment
+assignments:
+  - permission_set: billing
+    principal_type: GROUP
+    principal: finance-analysts
+    description: FinOps cost visibility across the production estate.

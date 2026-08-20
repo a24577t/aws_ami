@@ -1,0 +1,47 @@
+# CODEOWNERS — aws-identity-access
+# Ownership mirrors authority boundaries (docs/architecture/10-codeowners-model.md).
+# Team aliases are placeholders; concrete mappings are assigned at adoption.
+
+# Default owner
+*                                                        @org/identity-platform
+
+# Strictest set — the pipeline, tooling, schemas, and this file ARE the enforcement
+/CODEOWNERS                                              @org/identity-platform @org/security-engineering
+/.github/                                                @org/identity-platform @org/security-engineering
+/tools/                                                  @org/identity-platform @org/security-engineering
+/schemas/                                                @org/identity-platform @org/security-engineering
+/configuration/defaults.yml                              @org/identity-platform @org/security-engineering
+
+# Security co-approval — who-can-assume and ceiling surfaces
+/configuration/trust-profiles/                           @org/identity-platform @org/security-engineering
+/configuration/boundaries/                               @org/identity-platform @org/security-engineering
+/configuration/identity-center/identity-source/          @org/identity-platform @org/security-engineering
+/configuration/identity-center/bootstrap/                @org/identity-platform @org/security-engineering
+
+# The consumed organization inventory decides which names resolve at all —
+# enforcement-grade even as a fixture
+/inventory/                                              @org/identity-platform @org/security-engineering
+
+# Standing AdministratorAccess is the most powerful durable object here —
+# widening it always includes security
+/configuration/identity-center/permission-sets/administrator.yml  @org/identity-platform @org/security-engineering
+
+# Exceptional IAM principals — security approval, no exceptions
+/configuration/accounts/*/users/                         @org/security-engineering
+/configuration/accounts/*/groups/                        @org/security-engineering
+
+# Runtime-mutation contracts owned by this repository
+/governance/runtime-mutations/                           @org/identity-platform @org/security-engineering
+
+# Production access is distinguished by ownership, not just by content:
+# production-OU assignments and the production ceiling need SRE leadership + security
+/configuration/identity-center/assignments/production/   @org/sre-leads @org/security-engineering
+/configuration/identity-center/permission-sets/production-operator.yml  @org/sre-leads @org/security-engineering
+/configuration/boundaries/production-operator-ceiling.yml               @org/sre-leads @org/security-engineering
+
+# Per-OU delegation (the safety valve against a central review bottleneck)
+/configuration/identity-center/assignments/security/     @org/security-engineering
+/configuration/identity-center/assignments/nonproduction/ @org/identity-platform
+
+# Non-deployable examples still gate on the platform team
+/examples/                                               @org/identity-platform

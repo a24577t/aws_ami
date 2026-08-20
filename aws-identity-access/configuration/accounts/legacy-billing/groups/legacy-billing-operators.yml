@@ -1,0 +1,17 @@
+# IAM group bounding the legacy billing service accounts. Membership is
+# declared HERE (single direction) — user files never list groups.
+schema_version: 1
+name: legacy-billing-operators
+description: Scopes the legacy billing export service accounts.
+owner: finance-operations
+justification: >-
+  Exists only to attach the export policy to exceptional IAM users in this
+  account; retires with FIN-2214.
+approved_by: security-engineering
+approval_ref: SEC-3977
+review_date: 2027-02-28
+members:
+  - svc-billing-export
+policies:
+  inline:
+    - billing-export-writer

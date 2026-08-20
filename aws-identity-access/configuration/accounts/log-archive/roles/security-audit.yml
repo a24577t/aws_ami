@@ -1,0 +1,13 @@
+# The far side of the role-to-role pair: assumable ONLY by evidence-collector
+# in security-tooling (trust-profiles/cross-account-audit). An enterprise role
+# because it serves the whole organization's audit capability.
+schema_version: 1
+name: security-audit
+description: Audit-read target role in log-archive; assumed by evidence-collector.
+owner: security-operations
+trust_profile: cross-account-audit
+policies:
+  managed:
+    - arn:aws:iam::aws:policy/SecurityAudit
+  inline:
+    - security-audit-read

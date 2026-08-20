@@ -1,0 +1,21 @@
+# STUB — activates when this example becomes the aws-identity-access repository
+# root. Pipeline definitions carry the strictest CODEOWNERS set.
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: validate governed configuration
+        run: python tools/validate.py
+      - name: prove examples and schemas agree
+        run: python tools/test_validate.py

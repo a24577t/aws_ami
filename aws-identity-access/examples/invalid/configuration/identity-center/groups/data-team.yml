@@ -1,0 +1,11 @@
+# INVALID — expected: E-NAME
+# Filename (data-team) does not equal the resource name (analytics-team).
+# The path is a human locator and MUST agree with governed configuration.
+schema_version: 1
+name: analytics-team
+description: Group whose filename disagrees with its name.
+owner: data-platform
+source:
+  provider: okta
+  group: AWS-Analytics
+  sync: scim

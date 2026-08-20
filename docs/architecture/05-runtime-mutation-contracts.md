@@ -41,17 +41,29 @@ Examples of contract ownership:
 | `AssumeRoot` task session | `aws-organization-governance` (capability) | `aws-privileged-access` (invocation) |
 | Break-glass activation | `aws-privileged-access` | `aws-privileged-access` |
 
-> Open decision: the classification criterion separating **domain automation** (a repository's own
-> continuous, pre-authorized operations) from **contracted privileged runtime execution** —
-> [OD-19](./11-decision-register.md#od-19).
+**Classification rule** ([OD-19](./11-decision-register.md#od-19), resolved — the criterion is the
+**desired-state relationship**, never the initiation mode):
+
+- **Domain automation** establishes, maintains, or operates within the repository's governed
+  desired state and declared operational envelope.
+- **Contracted privileged runtime execution** intentionally causes or preserves divergence from
+  desired state — regardless of whether initiation is human or automated.
+
+An automated forensic suspension of a governed GuardDuty detector is therefore a runtime
+mutation: its contract belongs to `aws-security-services`; execution goes through
+`aws-privileged-access`. This resolves the boundary deterministically while preserving
+[I-5](./00-governing-principles.md#i-5--resource-authority--runtime-authority) and
+[I-10](./00-governing-principles.md#i-10--automation-resides-with-its-authority).
 
 ## Contract convention
 
 Contracts are standardized files in the resource-owning repository:
 
 ```text
-<owning-repo>/governance/runtime-mutations/<contract>.yaml
+<owning-repo>/governance/runtime-mutations/<contract>.yml
 ```
+
+(Extension per the platform format rule, [RD-04](./11-decision-register.md#rd-04).)
 
 The canonical schema lives in:
 
@@ -74,7 +86,7 @@ reconciliation
 release condition
 ```
 
-`reconciliation` identifies the owning desired-state plane (Terraform, CloudFormation/StackSets,
+`reconciliation` identifies the owning reconciliation plane (Terraform, CloudFormation/StackSets,
 service-native mechanism) — reconciliation behavior follows that plane's model, not Terraform's by
 default.
 
@@ -107,7 +119,7 @@ desired state restored/updated
 
 The drift policy is **detect → alert → preserve evidence → governed reconciliation**, never
 **detect → automatically overwrite**. Per the reconciliation invariant
-([I-6](./00-governing-principles.md#i-6--reconciliation-invariant)), no desired-state plane may
+([I-6](./00-governing-principles.md#i-6--reconciliation-invariant)), no reconciliation plane may
 overwrite an active authorized runtime mutation — in particular, an apply or StackSet update MUST
 never undo an active incident-containment action.
 
@@ -202,7 +214,13 @@ periodic verification/test
 
 ## Temporary privilege — the durable/runtime split
 
-Persistent authorization constructs belong in Terraform:
+**Delegation and elevation are distinct** ([RD-07](./11-decision-register.md#rd-07)): delegation
+transfers an existing authority from one principal to another; elevation grants a principal
+additional authority beyond its durable access. Either may be temporary, but they require
+different policy and approval semantics — defined per mechanism when
+[OD-05](./11-decision-register.md#od-05) resolves.
+
+Durable authorization constructs belong in Terraform:
 
 ```text
 approved privileged role

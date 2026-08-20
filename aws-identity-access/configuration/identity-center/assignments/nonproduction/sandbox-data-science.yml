@@ -1,0 +1,13 @@
+# DEFERRED TARGET (RD-08): sandbox-data-science has inventory status
+# "requested" — vended but not yet active, no account_id. This file is VALID:
+# CI passes with a deferred warning; deployment omits it until the account_id
+# write-back merges, which activates it with no further change here.
+schema_version: 1
+scope: account
+ou: nonproduction
+account: sandbox-data-science
+assignments:
+  - permission_set: administrator
+    principal_type: GROUP
+    principal: platform-engineers
+    description: Full control of the data-science sandbox once the account activates.

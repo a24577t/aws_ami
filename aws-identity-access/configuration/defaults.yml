@@ -1,0 +1,34 @@
+# Repository defaults — single-level deterministic merge (defaults -> resource).
+# Access-granting fields (trust_profile, policies, assignments) are NEVER defaultable;
+# that is enforced structurally: this file's schema admits no such keys.
+# NOTE: the defaults layer itself is an illustrative convention, not yet a
+# dispositioned architecture rule — see REVIEW.md Q7.
+schema_version: 1
+
+role_defaults:
+  permission_boundary: enterprise-default
+  max_session_duration: 3600
+  path: /enterprise/
+
+permission_set_defaults:
+  session_duration: PT8H
+
+tags:
+  managed-by: aws-identity-access
+
+# AWS-owned/generated principals: never represented in this repository, never
+# reconciled by it. AWSReservedSSO_* roles are generated artifacts of
+# permission sets — outputs under the generated-identifier invariant.
+excluded_role_patterns:
+  - "AWSServiceRoleFor*"
+  - "/aws-service-role/*"
+  - "AWSReservedSSO_*"
+  - "AWSControlTower*"
+  - "stacksets-exec-*"
+
+# Runtime-owned namespaces (aws-privileged-access outputs). Governed
+# configuration defining resources in these namespaces is rejected (see
+# REVIEW.md Q4 — the namespace convention itself needs a disposition).
+reserved_namespaces:
+  permission_sets:
+    - "pa-*"

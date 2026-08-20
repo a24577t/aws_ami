@@ -41,6 +41,11 @@ changes to the model are made here by pull request before they are made anywhere
 - `register` — decision tracking; open items gate the implementation steps they name.
 - `checklist` — validation work that must complete before the decisions it feeds are frozen.
 
+The decision register is the **sole architecture-decision authority** (RD-09). Parallel ADR files
+are never maintained; if ADR-shaped files are ever needed, they are generated or migrated from
+the register. The platform's ubiquitous language lives in the root
+[CONTEXT.md](../../CONTEXT.md).
+
 ## Migration map
 
 When the five platform repositories exist:

@@ -1,0 +1,16 @@
+# OU-wide scope: every account currently in the nonproduction OU, INCLUDING
+# accounts added to the OU later (auto-grant on vending). ILLUSTRATIVE and the
+# most consequential open design question in this repository — an OU-wide
+# grant is an auto-expanding access decision. See REVIEW.md Q2/Q3.
+schema_version: 1
+scope: ou
+ou: nonproduction
+assignments:
+  - permission_set: developer
+    principal_type: GROUP
+    principal: engineering
+    description: All engineers build in non-production.
+  - permission_set: read-only
+    principal_type: GROUP
+    principal: finance-analysts
+    description: Cost-context visibility into every non-production account.

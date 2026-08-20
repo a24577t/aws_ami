@@ -1,0 +1,9 @@
+# Workforce group reference. Membership lives in Okta — never here.
+schema_version: 1
+name: engineering
+description: All software engineers; broad non-production access, read-only in production.
+owner: engineering-leadership
+source:
+  provider: okta
+  group: AWS-Engineering
+  sync: scim

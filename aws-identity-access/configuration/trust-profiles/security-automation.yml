@@ -1,0 +1,9 @@
+# Service/automation principal trust: Lambda functions in the owning account.
+schema_version: 1
+name: security-automation
+description: Lambda execution trust for security-platform automation roles.
+owner: security-operations
+trust:
+  type: service
+  service_principals:
+    - lambda.amazonaws.com

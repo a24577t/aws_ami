@@ -1,0 +1,11 @@
+# EXAMPLE — replace at adoption.
+schema_version: 1
+name: github-oidc
+description: GitHub Actions OIDC federation for platform CI pipelines.
+owner: identity-platform
+trust:
+  type: oidc
+  provider_url: token.actions.githubusercontent.com
+  audience: sts.amazonaws.com
+  subject_patterns:
+    - "repo:example-org/aws-identity-access:ref:refs/heads/main"

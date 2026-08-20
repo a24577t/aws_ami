@@ -1,0 +1,9 @@
+# INVALID — expected: E-NS-RESERVED
+# pa-* is the runtime-owned namespace (aws-privileged-access elevation
+# outputs). Governed configuration may not define resources there.
+schema_version: 1
+name: pa-emergency-admin
+description: Attempt to define a permission set in the reserved runtime namespace.
+owner: platform-engineering
+managed_policies:
+  - arn:aws:iam::aws:policy/AdministratorAccess

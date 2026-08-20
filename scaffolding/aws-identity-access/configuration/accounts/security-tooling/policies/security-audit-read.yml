@@ -1,0 +1,15 @@
+# EXAMPLE — replace at adoption.
+schema_version: 1
+name: security-audit-read
+description: Supplemental read-only access for audit evidence collection.
+owner: cloud-security
+document:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: ReadEvidence
+      Effect: Allow
+      Action:
+        - s3:GetObject
+        - s3:ListBucket
+      Resource:
+        - "arn:aws:s3:::example-evidence-*"

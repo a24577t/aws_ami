@@ -1,0 +1,30 @@
+# CODEOWNERS — aws-identity-access
+# Authority boundaries per docs/architecture/10-codeowners-model.md.
+# Placeholders: replace @org/* aliases at adoption. Break-glass-adjacent paths are not in this
+# repo; elevation controls live in aws-privileged-access.
+
+# Default owner
+*                                                       @org/identity-platform
+
+# Strictest set — pipeline, tooling, schemas, and this file ARE the enforcement
+/CODEOWNERS                                             @org/identity-platform @org/security-engineering
+/.github/                                               @org/identity-platform @org/security-engineering
+/tools/                                                 @org/identity-platform @org/security-engineering
+/schemas/                                               @org/identity-platform @org/security-engineering
+/configuration/defaults.yml                             @org/identity-platform @org/security-engineering
+
+# Security co-approval — who-can-assume and blast-radius surfaces
+/configuration/trust-profiles/                          @org/identity-platform @org/security-engineering
+/configuration/boundaries/                              @org/identity-platform @org/security-engineering
+/configuration/identity-center/identity-source/         @org/identity-platform @org/security-engineering
+/bootstrap/                                             @org/identity-platform @org/security-engineering
+
+# Exceptional IAM principals — security approval, no exceptions
+/configuration/accounts/*/users/                        @org/security-engineering
+/configuration/accounts/*/groups/                       @org/security-engineering
+
+# Runtime-mutation contracts owned by this repository (executed by aws-privileged-access)
+/governance/runtime-mutations/                          @org/identity-platform @org/security-engineering
+
+# Per-OU assignment delegation (add one line per delegated OU)
+/configuration/identity-center/assignments/security/    @org/security-engineering

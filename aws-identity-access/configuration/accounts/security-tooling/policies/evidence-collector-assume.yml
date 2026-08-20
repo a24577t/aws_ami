@@ -1,0 +1,18 @@
+# Assumption grant for evidence-collector. Target expressed by IAM path/name
+# convention, not by account ID — resolution happens at plan time.
+schema_version: 1
+name: evidence-collector-assume
+description: Allows assuming enterprise security-audit roles in member accounts.
+owner: security-operations
+document:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: AssumeSecurityAudit
+      Effect: Allow
+      Action: sts:AssumeRole
+      Resource: "arn:aws:iam::*:role/enterprise/security-audit"
+      Condition:
+        StringEquals:
+          "aws:ResourceOrgID": "${aws:PrincipalOrgID}"
+          # Scopes the account wildcard to THIS organization — without it,
+          # "*" means every AWS account in existence.

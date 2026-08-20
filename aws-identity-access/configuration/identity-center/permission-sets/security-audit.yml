@@ -1,0 +1,10 @@
+# Audit-level read for security operations. Distinct from the IAM role
+# "security-audit" in log-archive: this is an account-independent permission-set
+# template for humans; that is an account-resident principal for automation.
+schema_version: 1
+name: security-audit
+description: Security-audit read access for security analysts; no mutation.
+owner: security-operations
+session_duration: PT4H
+managed_policies:
+  - arn:aws:iam::aws:policy/SecurityAudit

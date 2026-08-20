@@ -1,0 +1,38 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "aws-identity-access/schemas/defaults"
+title: "Repository defaults"
+description: >-
+  Single-level deterministic merge: defaults -> resource. Access-granting fields
+  (trust_profile, policies) are NEVER defaultable; there is no per-account defaults layer.
+type: object
+additionalProperties: false
+required: [schema_version]
+properties:
+  schema_version: { const: 1 }
+  role_defaults:
+    type: object
+    additionalProperties: false
+    properties:
+      permission_boundary: { type: string }
+      max_session_duration: { type: integer, minimum: 900, maximum: 43200 }
+      path: { type: string, pattern: "^/" }
+  permission_set_defaults:
+    type: object
+    additionalProperties: false
+    properties:
+      session_duration: { type: string, pattern: "^PT([0-9]+H)?([0-9]+M)?$" }
+  tags:
+    type: object
+    additionalProperties: { type: string }
+  excluded_role_patterns:
+    type: array
+    items: { type: string }
+    description: "AWS-owned/generated roles: never represented, never reconciled."
+  reserved_namespaces:
+    type: object
+    additionalProperties: false
+    properties:
+      permission_sets:
+        type: array
+        items: { type: string }
+        description: "Runtime-owned namespaces; configuration defining them is rejected."

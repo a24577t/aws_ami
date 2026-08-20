@@ -1,0 +1,12 @@
+# INVALID — expected: E-SCHEMA
+# A USER principal without the mandatory exception block (RD-05): user
+# principals are exceptional and require justification, review date, and
+# security approval, enforced by schema.
+schema_version: 1
+scope: account
+ou: security
+account: security-tooling
+assignments:
+  - permission_set: security-audit
+    principal_type: USER
+    principal: someone@example.com

@@ -1,0 +1,8 @@
+schema_version: 1
+name: security-analysts
+description: Security operations; audit-level read across security and log accounts.
+owner: security-operations
+source:
+  provider: okta
+  group: AWS-Security-Analysts
+  sync: scim

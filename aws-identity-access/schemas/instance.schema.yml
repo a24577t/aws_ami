@@ -1,0 +1,15 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "IAM Identity Center platform configuration"
+description: >-
+  Platform property (RD-03): a primary Region plus replicated additional Regions.
+  Never an account/Region hierarchy. Every Region must be a member of the
+  organization inventory's enabled_regions (validator check).
+type: object
+additionalProperties: false
+required: [schema_version, primary_region]
+properties:
+  schema_version: { const: 1 }
+  primary_region: { type: string, pattern: "^[a-z]{2}(-[a-z]+)+-[0-9]$" }
+  additional_regions:
+    type: array
+    items: { type: string, pattern: "^[a-z]{2}(-[a-z]+)+-[0-9]$" }

@@ -1,0 +1,17 @@
+# Workload deploy roles follow the /workload-deploy/ path convention; those
+# roles are defined in workload repositories, not here.
+schema_version: 1
+name: deploy-broker-assume
+description: Allows assuming workload-owned deploy roles by path convention.
+owner: platform-engineering
+document:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: AssumeWorkloadDeploy
+      Effect: Allow
+      Action: sts:AssumeRole
+      Resource: "arn:aws:iam::*:role/workload-deploy/*"
+      Condition:
+        StringEquals:
+          "aws:ResourceOrgID": "${aws:PrincipalOrgID}"
+          # Scopes the account wildcard to THIS organization.

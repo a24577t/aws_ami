@@ -1,0 +1,12 @@
+# INVALID — expected: E-INV-UNKNOWN
+# "payments-prod" is not a name in the organization inventory (the real
+# account is production-payments). Unknown name => ERROR; contrast with a
+# status: requested account, which passes as deferred (RD-08).
+schema_version: 1
+scope: account
+ou: production
+account: payments-prod
+assignments:
+  - permission_set: read-only
+    principal_type: GROUP
+    principal: engineering

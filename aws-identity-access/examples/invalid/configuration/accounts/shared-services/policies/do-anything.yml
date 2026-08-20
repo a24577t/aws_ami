@@ -1,0 +1,14 @@
+# INVALID — expected: E-POLICY-WIDE
+# An Allow */* statement is the legitimate shape of a permission BOUNDARY
+# (a ceiling), never of an ordinary account policy (a grant).
+schema_version: 1
+name: do-anything
+description: Account policy attempting an unrestricted allow.
+owner: platform-engineering
+document:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: Everything
+      Effect: Allow
+      Action: "*"
+      Resource: "*"

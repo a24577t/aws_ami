@@ -1,0 +1,29 @@
+# Default permission boundary for enterprise roles (defaults.yml). Denies
+# identity self-escalation and organization mutation regardless of attached
+# policies. The wide Allow is legitimate ONLY in a boundary.
+schema_version: 1
+name: enterprise-default
+description: Default boundary; blocks identity self-escalation and organization-level mutation.
+owner: security-engineering
+document:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: AllowWithinBoundary
+      Effect: Allow
+      Action: "*"
+      Resource: "*"
+    - Sid: DenyIdentitySelfEscalation
+      Effect: Deny
+      Action:
+        # A boundary constrains only its own principal, not roles that
+        # principal creates — so ALL identity mutation is denied, closing the
+        # create-role -> attach-admin -> assume path.
+        - iam:Create*
+        - iam:Attach*
+        - iam:Put*
+        - iam:Update*
+        - iam:Delete*
+        - iam:PassRole
+        - sso:*
+        - organizations:*
+      Resource: "*"

@@ -1,0 +1,30 @@
+# Ceiling for the production-operator permission set: no matter what the
+# permission set's policies allow, sessions cannot mutate identity, network
+# topology, or destroy data stores. Deployed to every account the permission
+# set is assigned to (deployment prerequisite).
+schema_version: 1
+name: production-operator-ceiling
+description: Boundary for production-operator sessions; blocks identity/network/data-destructive actions.
+owner: security-engineering
+document:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: AllowWithinBoundary
+      Effect: Allow
+      Action: "*"
+      Resource: "*"
+    - Sid: DenyBeyondOperations
+      Effect: Deny
+      Action:
+        - iam:*
+        - sso:*
+        - organizations:*
+        - ec2:DeleteVpc
+        - ec2:DeleteSubnet
+        - rds:DeleteDBInstance
+        - rds:DeleteDBCluster
+        - s3:DeleteBucket
+        - dynamodb:DeleteTable
+        - kms:ScheduleKeyDeletion
+        - kms:DisableKey
+      Resource: "*"

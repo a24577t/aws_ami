@@ -1,0 +1,33 @@
+# Standing assignments for the security-tooling account (single-account scope).
+# Includes the repository's ONLY USER-principal example — an explicit governed
+# exception (RD-05): user principals bypass IdP group lifecycle and are
+# treated like IAM users: justification + security approval + review date.
+schema_version: 1
+scope: account
+ou: security
+account: security-tooling
+assignments:
+  - permission_set: security-audit
+    principal_type: GROUP
+    principal: security-analysts
+    description: Day-to-day security operations review of the tooling estate.
+  - permission_set: read-only
+    principal_type: GROUP
+    principal: platform-engineers
+    description: Platform visibility for infrastructure the team hosts here.
+  - permission_set: administrator
+    principal_type: GROUP
+    principal: cloud-admins
+    description: Standing platform administration of the security-tooling estate.
+  - permission_set: security-audit
+    principal_type: USER
+    principal: rmorales@example.com
+    description: Incident-retro reviewer outside the security-analysts Okta group.
+    exception:
+      justification: >-
+        External retro facilitator engaged for Q3 incident reviews; not eligible
+        for the AWS-Security-Analysts Okta group (non-employee). Direct user
+        assignment scoped to one account, one permission set.
+      review_date: 2027-03-31
+      approved_by: security-engineering
+      approval_ref: SEC-4821

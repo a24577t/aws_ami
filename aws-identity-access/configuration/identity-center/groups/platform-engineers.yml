@@ -1,0 +1,8 @@
+schema_version: 1
+name: platform-engineers
+description: Cloud platform team; operates shared infrastructure and sandboxes.
+owner: platform-engineering
+source:
+  provider: okta
+  group: AWS-Platform-Engineers
+  sync: scim

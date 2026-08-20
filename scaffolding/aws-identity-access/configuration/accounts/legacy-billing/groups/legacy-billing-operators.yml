@@ -1,0 +1,13 @@
+# EXAMPLE — replace at adoption.
+schema_version: 1
+name: legacy-billing-operators
+description: Bounds the legacy billing service accounts.
+owner: finance-platform
+justification: >-
+  Exists only to scope policies for exceptional legacy IAM users; retires with TICKET-123.
+review_date: 2026-11-30
+members:
+  - svc-legacy-billing
+policies:
+  managed: []
+  inline: []

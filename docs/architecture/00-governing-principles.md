@@ -28,7 +28,7 @@ directory name. See [02-configuration-model.md](./02-configuration-model.md).
 ## I-2 — Enforcement-plane principle
 
 > Use the highest-authority AWS-native enforcement mechanism that correctly expresses the security
-> requirement; use Terraform to govern durable desired state around it; use CloudFormation only
+> requirement; use Terraform to govern desired state around it; use CloudFormation only
 > where distributed resource creation is required; use APIs for explicitly authorized runtime
 > actions.
 
@@ -38,7 +38,7 @@ The per-requirement selection procedure is defined in
 ## I-3 — Plane assignment
 
 ```text
-persistent state      → Terraform
+desired state         → Terraform
 organization fan-out  → Terraform-owned StackSets
 temporary action      → AWS API
 ```
@@ -80,7 +80,7 @@ See [05-runtime-mutation-contracts.md](./05-runtime-mutation-contracts.md).
 
 ## I-6 — Reconciliation invariant
 
-> No desired-state reconciliation plane may overwrite an active authorized runtime mutation until
+> No reconciliation plane may overwrite an active authorized runtime mutation until
 > its owning security workflow releases or reconciles that mutation.
 
 This applies to Terraform, CloudFormation/StackSets, service-native organization policy

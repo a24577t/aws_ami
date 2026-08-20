@@ -1,0 +1,17 @@
+# Enterprise-shared CI entry point: governed pipelines federate in via GitHub
+# OIDC and then assume per-workload deploy roles. The broker belongs HERE
+# (shared capability, many teams); the deploy roles it assumes (e.g.
+# payments-deploy in production-payments) are workload-coupled and belong in
+# their workload repositories — the documented counterexample
+# (docs/boundaries-and-counterexamples.md).
+# Deliberate: shared-services has NO Identity Center assignments — this
+# account is automation-only, with no human portal access expected.
+schema_version: 1
+name: ci-deploy-broker
+description: OIDC-federated CI broker; assumes workload-owned deploy roles.
+owner: platform-engineering
+trust_profile: github-oidc
+policies:
+  inline:
+    - deploy-broker-assume
+max_session_duration: 3600

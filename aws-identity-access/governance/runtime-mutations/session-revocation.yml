@@ -1,0 +1,33 @@
+# Runtime-mutation contract OWNED by aws-identity-access (resource owner),
+# EXECUTED by aws-privileged-access. Validates against the canonical schema in
+# aws-organization-governance/governance/schemas/ — not this repo's schemas/.
+schema_version: 1
+contract: session-revocation
+status: draft
+
+resource_owner: aws-identity-access
+execution_owner: aws-privileged-access
+scope: >-
+  Active sessions of (a) enterprise IAM roles under path /enterprise/ in
+  member accounts and (b) permission-set-provisioned AWSReservedSSO_* roles
+  (workforce portal sessions).
+operation: >-
+  For enterprise roles: attach a temporary deny policy conditioned on
+  aws:TokenIssueTime without altering the role's durable definition. For
+  portal sessions: revoke via Identity Center session revocation, optionally
+  paired with a temporary permission-set inline deny.
+approval_authority: security-operations
+incident_divergence:
+  supported: true
+  mechanism: >-
+    Runtime policy attachment; Terraform reconciliation of the affected role
+    is suppressed until release.
+maximum_duration: PT24H
+evidence:
+  - incident or change reference
+  - CloudTrail record of the policy attachment
+  - alert acknowledgement
+reconciliation: terraform
+release_condition: >-
+  Incident closed; revocation attachment removed through governed
+  reconciliation and the role's desired state re-confirmed.

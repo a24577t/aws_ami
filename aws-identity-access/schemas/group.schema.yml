@@ -1,0 +1,36 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "Identity Center group reference (workforce)"
+description: >-
+  The registry of workforce groups assignable in AWS. Groups ORIGINATE in the
+  external IdP (Okta/AD) and are SCIM-provisioned into IAM Identity Center;
+  files here are governed references that make assignment principals
+  resolvable — never membership. Membership lives in the IdP.
+  Do not conflate with exceptional legacy IAM groups (iam-group.schema.yml).
+type: object
+additionalProperties: false
+required: [schema_version, name, description, owner, source]
+properties:
+  schema_version: { const: 1 }
+  name:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+    description: "Must equal the filename (without .yml); the Identity Center group display name."
+  description: { type: string, minLength: 1 }
+  owner:
+    type: string
+    minLength: 1
+    description: "Team accountable for this group's membership hygiene (in the IdP)."
+  source:
+    type: object
+    additionalProperties: false
+    required: [provider, group, sync]
+    properties:
+      provider: { enum: [okta, active-directory] }
+      group:
+        type: string
+        minLength: 1
+        description: "The IdP-side group name (human name, not a generated ID)."
+      sync: { enum: [scim] }
+  tags:
+    type: object
+    additionalProperties: { type: string }

@@ -1,0 +1,15 @@
+# INVALID — expected: E-ID-LITERAL
+# A raw 12-digit account ID copied into downstream configuration. The name->ID
+# binding lives only in the organization inventory (RD-06); references use
+# account NAMES.
+schema_version: 1
+name: evidence-restricted
+description: Policy with a hardcoded account ID in an ARN.
+owner: security-operations
+document:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: ReadBucket
+      Effect: Allow
+      Action: s3:GetObject
+      Resource: "arn:aws:s3:::evidence-444444444444/*"

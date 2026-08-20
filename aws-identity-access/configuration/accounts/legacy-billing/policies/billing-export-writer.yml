@@ -1,0 +1,15 @@
+schema_version: 1
+name: billing-export-writer
+description: Write access to the outbound billing-export bucket, nothing else.
+owner: finance-operations
+document:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: WriteExports
+      Effect: Allow
+      Action:
+        - s3:PutObject
+        - s3:ListBucket
+      Resource:
+        - "arn:aws:s3:::legacy-billing-exports"
+        - "arn:aws:s3:::legacy-billing-exports/*"

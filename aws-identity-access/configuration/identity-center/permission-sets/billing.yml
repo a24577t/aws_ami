@@ -1,0 +1,10 @@
+# Cost and billing access for FinOps. NOTE: the Billing job-function policy
+# includes WRITE authority (budgets, payment methods, purchase orders) — this
+# is billing administration, not read-only visibility. No workload access.
+schema_version: 1
+name: billing
+description: Billing and cost administration (includes budget/payment mutation); no workload access.
+owner: finance-operations
+session_duration: PT4H
+managed_policies:
+  - arn:aws:iam::aws:policy/job-function/Billing

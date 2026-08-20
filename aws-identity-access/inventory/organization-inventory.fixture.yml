@@ -1,0 +1,66 @@
+# ============================================================================
+# FIXTURE — NOT AUTHORITATIVE DATA
+# ============================================================================
+# The organization inventory is owned and published by aws-organization-
+# governance (I-4, RD-06). This file is a LOCAL TEST FIXTURE so the examples
+# in this repository can be validated end-to-end. In the real repository this
+# file is replaced by the consumed organization inventory; the consumption
+# model (tracking vs. pinned) is an open decision (OD-21).
+#
+# Outside third-party trust data (external_account_id in trust profiles),
+# this is the ONLY file in this repository permitted to contain account IDs:
+# it stands in for the single name->ID binding owned by the org repository.
+# All IDs below are fake.
+# ============================================================================
+schema_version: 1
+source: aws-organization-governance
+consumption: tracking            # illustrative until OD-21 resolves
+
+enabled_regions:
+  - us-east-1
+  - us-east-2
+  - us-west-2
+
+ous:
+  - security
+  - production
+  - nonproduction
+  - infrastructure
+
+accounts:
+  - account_name: security-tooling
+    ou: security
+    status: active
+    account_id: "111111111111"
+  - account_name: log-archive
+    ou: security
+    status: active
+    account_id: "222222222222"
+  - account_name: shared-services
+    ou: infrastructure
+    status: active
+    account_id: "333333333333"
+  - account_name: production-payments
+    ou: production
+    status: active
+    account_id: "444444444444"
+  - account_name: production-fulfillment
+    ou: production
+    status: active
+    account_id: "555555555555"
+  - account_name: dev-payments
+    ou: nonproduction
+    status: active
+    account_id: "666666666666"
+  - account_name: dev-fulfillment
+    ou: nonproduction
+    status: active
+    account_id: "777777777777"
+  - account_name: legacy-billing
+    ou: nonproduction
+    status: active
+    account_id: "888888888888"
+  - account_name: sandbox-data-science
+    ou: nonproduction
+    status: requested            # vended but not yet active: deferred target (RD-08)
+    account_id: null

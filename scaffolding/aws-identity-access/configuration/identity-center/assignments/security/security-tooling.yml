@@ -1,0 +1,9 @@
+# EXAMPLE — replace at adoption. One file per OU/account; per-OU directories exist so
+# CODEOWNERS can delegate. Account/OU are NAMES, resolved via the org inventory (RD-06).
+schema_version: 1
+ou: security
+account: security-tooling
+assignments:
+  - permission_set: platform-readonly
+    principal_type: GROUP
+    principal: platform-engineers

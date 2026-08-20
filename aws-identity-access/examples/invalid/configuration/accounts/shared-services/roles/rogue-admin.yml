@@ -1,0 +1,17 @@
+# INVALID — expected: E-SCHEMA
+# Raw trust document inline in a role file. Roles MUST reference a named trust
+# profile; trust documents are concentrated in configuration/trust-profiles/
+# under security co-approval.
+schema_version: 1
+name: rogue-admin
+description: Role attempting to carry its own trust policy.
+owner: platform-engineering
+trust:
+  Version: "2012-10-17"
+  Statement:
+    - Effect: Allow
+      Principal: { AWS: "*" }
+      Action: sts:AssumeRole
+policies:
+  managed:
+    - arn:aws:iam::aws:policy/AdministratorAccess

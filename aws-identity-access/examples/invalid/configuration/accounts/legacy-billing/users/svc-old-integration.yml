@@ -1,0 +1,17 @@
+# INVALID — expected: E-EXP-EXPIRED
+# Schema-valid, but the review_date has passed: recertification lapsed and CI
+# must fail until the exception is re-approved or the user is removed.
+schema_version: 1
+name: svc-old-integration
+description: Retired data-feed service account whose recertification lapsed.
+owner: finance-operations
+justification: >-
+  Former data-feed integration retained pending decommission; recertification
+  was due and has not been renewed.
+approved_by: security-engineering
+approval_ref: SEC-2101
+review_date: 2025-06-30
+permission_boundary: enterprise-default
+console_access: false
+access_keys_permitted: true
+policies: {}

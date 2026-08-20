@@ -1,0 +1,42 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "Customer-managed IAM policy (also used for permission boundaries)"
+description: >-
+  A policy document authored in YAML, rendered to JSON at plan time. Files in
+  configuration/boundaries/ use this same schema; the wide Allow-* statement
+  legitimate in a boundary is flagged by the validator when it appears in an
+  ordinary account policy.
+type: object
+additionalProperties: false
+required: [schema_version, name, description, owner, document]
+properties:
+  schema_version: { const: 1 }
+  name:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+    description: "Must equal the filename (without .yml)."
+  description: { type: string, minLength: 1 }
+  owner: { type: string, minLength: 1 }
+  document:
+    type: object
+    additionalProperties: false
+    required: [Version, Statement]
+    properties:
+      Version: { const: "2012-10-17" }
+      Statement:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [Effect]
+          properties:
+            Sid: { type: string, pattern: "^[A-Za-z0-9]+$" }
+            Effect: { enum: [Allow, Deny] }
+            Action: { type: ["string", "array"] }
+            NotAction: { type: ["string", "array"] }
+            Resource: { type: ["string", "array"] }
+            NotResource: { type: ["string", "array"] }
+            Condition: { type: object }
+  tags:
+    type: object
+    additionalProperties: { type: string }

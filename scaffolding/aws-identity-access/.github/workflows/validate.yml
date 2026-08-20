@@ -1,0 +1,22 @@
+# STUB — activates when this scaffold becomes the aws-identity-access repository root.
+# Implements the checks defined in tools/README.md. Pipeline definitions carry the strictest
+# CODEOWNERS set (docs/architecture/10-codeowners-model.md).
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # 1. schema validation      — configuration/** vs schemas/**
+      # 2. path/name agreement    — filename = name; dirs = account/ou fields
+      # 3. inventory resolution   — names vs org inventory contract (OD-21 model)
+      # 4. reference integrity    — trust_profile/boundary/policy/permission_set refs
+      # 5. reserved namespaces    — reject PA-* etc. (defaults.yml)
+      # 6. exception hygiene      — justification + unexpired review_date on users/groups
+      - name: placeholder
+        run: echo "validation tooling lands in tools/ (see tools/README.md)"

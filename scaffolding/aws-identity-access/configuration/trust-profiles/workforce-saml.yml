@@ -1,0 +1,8 @@
+# EXAMPLE — replace at adoption.
+schema_version: 1
+name: workforce-saml
+description: Workforce federation through IAM Identity Center / the enterprise IdP.
+owner: identity-platform
+trust:
+  type: saml
+  conditions: {}

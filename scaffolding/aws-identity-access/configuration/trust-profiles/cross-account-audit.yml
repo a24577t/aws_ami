@@ -1,0 +1,12 @@
+# EXAMPLE — replace at adoption.
+schema_version: 1
+name: cross-account-audit
+description: Assumable by the security-tooling platform for read-only audit.
+owner: cloud-security
+trust:
+  type: cross-account
+  source_accounts:
+    - security-tooling          # account NAME; ID resolved via org inventory (RD-06)
+  conditions:
+    StringEquals:
+      "aws:PrincipalTag/team": "cloud-security"

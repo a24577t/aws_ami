@@ -14,12 +14,11 @@ is genuinely regional.
 
 `aws-organization-governance` owns the single authoritative Region list:
 
-```hcl
-enabled_regions = [
-  "us-east-1",
-  "us-east-2",
-  "us-west-2"
-]
+```yaml
+enabled_regions:
+  - us-east-1
+  - us-east-2
+  - us-west-2
 ```
 
 Regional account-security baselines consume this inventory and iterate over the approved Regions
@@ -40,15 +39,14 @@ Represent this as platform configuration:
 ```text
 identity-center/
 └── configuration/
-    └── instance.tfvars
+    └── instance.yml
 ```
 
-```hcl
-primary_region = "us-east-1"
+```yaml
+primary_region: us-east-1
 
-additional_regions = [
-  "us-west-2"
-]
+additional_regions:
+  - us-west-2
 ```
 
 The following structure MUST NOT be created:
@@ -73,16 +71,16 @@ aws-ami-security/
 └── distribution/
     └── accounts/
         ├── security-tooling/
-        │   ├── account.tfvars
+        │   ├── account.yml
         │   └── regions/
-        │       ├── us-east-1.tfvars
-        │       └── us-west-2.tfvars
+        │       ├── us-east-1.yml
+        │       └── us-west-2.yml
         │
         └── production-payments/
-            ├── account.tfvars
+            ├── account.yml
             └── regions/
-                ├── us-east-1.tfvars
-                └── us-west-2.tfvars
+                ├── us-east-1.yml
+                └── us-west-2.yml
 ```
 
 The AMI repository does **not** maintain an independent authoritative Region list. It consumes the

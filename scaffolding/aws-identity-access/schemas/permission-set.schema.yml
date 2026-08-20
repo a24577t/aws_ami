@@ -1,0 +1,43 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "aws-identity-access/schemas/permission-set"
+title: "IAM Identity Center permission set"
+type: object
+additionalProperties: false
+required: [schema_version, name, description, owner]
+properties:
+  schema_version: { const: 1 }
+  name:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9-]{1,30}$"
+    description: >-
+      Must equal the filename (without .yml). Reserved runtime namespaces (defaults.yml
+      reserved_namespaces, e.g. PA-*) are rejected by validation. The AWSReservedSSO_* role each
+      permission set generates is an output, never configuration.
+  description: { type: string, minLength: 1 }
+  owner: { type: string, minLength: 1 }
+  session_duration:
+    type: string
+    pattern: "^PT([0-9]+H)?([0-9]+M)?$"
+    description: "ISO-8601 duration; inherits defaults.yml when omitted."
+  managed_policies:
+    type: array
+    items: { type: string }
+  customer_managed_policies:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: { type: string }
+        path: { type: string, pattern: "^/" }
+  permission_boundary:
+    type: [string, "null"]
+    description: "Managed policy ARN or reference into configuration/boundaries/."
+  inline_policy:
+    type: [string, "null"]
+    description: "Reference to a policy authored under an account policies/ dir, or null."
+  relay_state: { type: [string, "null"] }
+  tags:
+    type: object
+    additionalProperties: { type: string }

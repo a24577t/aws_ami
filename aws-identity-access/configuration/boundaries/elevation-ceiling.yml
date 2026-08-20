@@ -1,0 +1,38 @@
+# INTEGRATION BOUNDARY with aws-privileged-access (RD-07): this repository
+# owns the DURABLE ceiling that any elevated session must live inside — the
+# maximum boundary for elevation, whatever mechanism OD-05 selects. The
+# request -> grant -> expire workflow, eligibility, and approvals live in
+# aws-privileged-access, never here.
+schema_version: 1
+name: elevation-ceiling
+description: Maximum permission boundary for any temporarily elevated session; consumed by aws-privileged-access.
+owner: security-engineering
+document:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: AllowWithinBoundary
+      Effect: Allow
+      Action: "*"
+      Resource: "*"
+    - Sid: DenyEvenWhenElevated
+      Effect: Deny
+      Action:
+        - organizations:LeaveOrganization
+        - organizations:CloseAccount
+        - iam:DeleteRolePermissionsBoundary
+        - iam:PutRolePermissionsBoundary
+        - account:*
+      Resource: "*"
+    - Sid: DenyEscapeToDurableAccess
+      Effect: Deny
+      Action:
+        - iam:CreateUser
+        - iam:CreateAccessKey
+        - iam:CreateLoginProfile
+        - iam:UpdateLoginProfile
+        - sso:*
+        - sso-directory:*
+        - identitystore:*
+      Resource: "*"
+      # An elevated session expires; it must never be able to mint access that
+      # does not — no IAM users/keys/passwords, no Identity Center mutation.

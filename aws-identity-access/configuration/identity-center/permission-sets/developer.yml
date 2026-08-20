@@ -1,0 +1,23 @@
+# Non-production build access. Broad service access, no identity/org mutation:
+# the deny is carried by the inline policy; org-level guardrails (SCP/RCP) come
+# from aws-organization-governance on top.
+schema_version: 1
+name: developer
+description: Build/deploy access for non-production accounts; no IAM or organization mutation.
+owner: identity-platform
+managed_policies:
+  - arn:aws:iam::aws:policy/PowerUserAccess
+inline_policy:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: DenyIdentityMutation
+      Effect: Deny
+      Action:
+        - iam:Create*
+        - iam:Put*
+        - iam:Attach*
+        - iam:Detach*
+        - iam:Delete*
+        - sso:*
+      Resource: "*"
+# session_duration inherits defaults.yml (PT8H)

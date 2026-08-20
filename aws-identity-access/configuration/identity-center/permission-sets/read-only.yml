@@ -1,0 +1,8 @@
+# Baseline visibility. What the user sees in the AWS access portal: "read-only".
+schema_version: 1
+name: read-only
+description: Read-only visibility into an assigned account; no mutation of any kind.
+owner: identity-platform
+managed_policies:
+  - arn:aws:iam::aws:policy/ReadOnlyAccess
+# session_duration inherits defaults.yml (PT8H)

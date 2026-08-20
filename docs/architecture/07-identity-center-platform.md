@@ -48,7 +48,7 @@ by hand.
 ```text
 identity-center/
 ├── configuration/
-│   └── instance.tfvars
+│   └── instance.yml
 ├── permission-sets/
 ├── assignments/
 ├── identity-source/
@@ -67,14 +67,13 @@ The organization instance supports a primary Region and replication to additiona
 subject to AWS prerequisites. This is a platform property, never an account/Region hierarchy
 ([03-region-model.md](./03-region-model.md#aws-identity-access--no-accountregion-hierarchy)):
 
-```hcl
-# identity-center/configuration/instance.tfvars
+```yaml
+# identity-center/configuration/instance.yml
 
-primary_region = "us-east-1"
+primary_region: us-east-1
 
-additional_regions = [
-  "us-west-2"
-]
+additional_regions:
+  - us-west-2
 ```
 
 > Open decision: ownership of the manual/bootstrap procedures — who performs them, where evidence

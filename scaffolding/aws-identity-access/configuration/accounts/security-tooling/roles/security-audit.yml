@@ -1,0 +1,12 @@
+# EXAMPLE — replace at adoption.
+schema_version: 1
+name: security-audit
+description: Enterprise read-only audit role assumed from the security-tooling platform.
+owner: cloud-security
+trust_profile: cross-account-audit
+policies:
+  managed:
+    - arn:aws:iam::aws:policy/SecurityAudit
+  inline:
+    - security-audit-read
+# permission_boundary, max_session_duration, path inherit defaults.yml

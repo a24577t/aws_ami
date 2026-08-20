@@ -34,9 +34,8 @@ than *within* them. Its controls constrain the other repositories' pipelines.
 - Centralized root-management configuration (enablement; invocation belongs to
   `aws-privileged-access`)
 - Regional account baselines (mechanism per requirement, per the precedence model)
-- The authoritative regional inventory (`enabled_regions`) and the account/OU inventory contract
-  consumed by every downstream repository
-  ([I-4](./00-governing-principles.md#i-4--organization-inventory-flows-downstream))
+- The **organization inventory** (accounts, OUs, `enabled_regions`) consumed by every downstream
+  repository ([I-4](./00-governing-principles.md#i-4--organization-inventory-flows-downstream))
 - The **canonical runtime-mutation contract schema**
   (`governance/schemas/` — [05-runtime-mutation-contracts.md](./05-runtime-mutation-contracts.md#contract-convention))
 - The authoritative **capability matrix** and its schema
@@ -58,7 +57,7 @@ someone removes it?*
 - IdP integration metadata
 - Exceptional legacy IAM users and groups — every entry MUST carry owner, justification, and a
   review/expiry date. IAM users/groups are exceptional, never the normal human-access model.
-- Identity automation (durable-plane provisioning/sync tooling)
+- Identity automation (domain automation: provisioning/sync within desired state)
 
 ## aws-privileged-access
 
@@ -78,7 +77,11 @@ aws-privileged-access/
 └── evidence/          # evidence requirements and pipeline definitions
 ```
 
-- Temporary delegation and elevated-access workflows; `AssumeRole` / `AssumeRoot` invocation
+- Delegation and elevation workflows — **distinct concepts** ([RD-07](./11-decision-register.md#rd-07)):
+  delegation transfers an existing authority from one principal to another; elevation grants a
+  principal additional authority beyond its durable access. Either may be temporary; they carry
+  different policy and approval semantics.
+- `AssumeRole` / `AssumeRoot` invocation
   (scope: [05-runtime-mutation-contracts.md](./05-runtime-mutation-contracts.md#assumeroot-scope))
 - Break-glass operations ([05-runtime-mutation-contracts.md](./05-runtime-mutation-contracts.md#break-glass))
 - Expiration and revocation controls; privileged runtime automation
@@ -181,5 +184,9 @@ AMI automation                 → aws-ami-security
 
 Shared libraries may be extracted later without moving authority.
 
-> Open decision: the classification criterion separating domain automation from
-> contracted privileged runtime execution — [OD-19](./11-decision-register.md#od-19).
+The classification criterion is the **desired-state relationship**
+([OD-19](./11-decision-register.md#od-19), resolved): domain automation establishes, maintains, or
+operates within the repository's governed desired state and declared operational envelope;
+contracted privileged runtime execution intentionally causes or preserves divergence from desired
+state — regardless of whether initiation is human or automated. Full rule:
+[05-runtime-mutation-contracts.md](./05-runtime-mutation-contracts.md#authority-model).

@@ -1,0 +1,9 @@
+# EXAMPLE — replace at adoption. The generated AWSReservedSSO_* role is an output,
+# never configuration.
+schema_version: 1
+name: platform-readonly
+description: Read-only access for platform engineers.
+owner: identity-platform
+managed_policies:
+  - arn:aws:iam::aws:policy/ReadOnlyAccess
+# session_duration inherits defaults.yml

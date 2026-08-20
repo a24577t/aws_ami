@@ -1,0 +1,8 @@
+schema_version: 1
+name: cloud-admins
+description: Small platform-administration group; administrator only where explicitly assigned.
+owner: platform-engineering
+source:
+  provider: okta
+  group: AWS-Cloud-Admins
+  sync: scim

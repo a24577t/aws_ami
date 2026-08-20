@@ -1,0 +1,13 @@
+schema_version: 1
+scope: account
+ou: production
+account: production-fulfillment
+assignments:
+  - permission_set: production-operator
+    principal_type: GROUP
+    principal: sre-production
+    description: On-call operations for the fulfillment stack.
+  - permission_set: read-only
+    principal_type: GROUP
+    principal: engineering
+    description: Engineers may observe production; they may not touch it.

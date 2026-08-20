@@ -1,0 +1,9 @@
+# EXAMPLE — replace at adoption.
+# Console-only controls: this file records DESIRED state; execution is manual per
+# bootstrap/procedures/, evidenced in verification.yml. Manual does not mean unmanaged
+# (docs/architecture/07-identity-center-platform.md).
+schema_version: 1
+identity_source: external-saml
+provider: example-enterprise-idp
+scim_provisioning: enabled
+mfa_policy: context-aware

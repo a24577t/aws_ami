@@ -1,0 +1,8 @@
+schema_version: 1
+name: sre-production
+description: Production SRE on-call; operational (non-admin) access to production accounts.
+owner: sre-leadership
+source:
+  provider: okta
+  group: AWS-SRE-Production
+  sync: scim

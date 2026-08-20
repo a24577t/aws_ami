@@ -1,0 +1,17 @@
+# External identity source: Okta is the source of workforce identities and groups.
+# SAML/SCIM/MFA are console-only controls — this file records DESIRED state;
+# execution is manual per bootstrap/procedures/, evidenced in verification.yml.
+schema_version: 1
+name: okta
+provider: okta
+owner: identity-platform
+saml:
+  status: enabled
+  configured_via: console
+  metadata_exchange: configuration/identity-center/bootstrap/procedures/ (metadata exchanged out-of-band; never committed)
+scim:
+  provisioning: enabled
+  token_rotation: manual
+  group_filter: "Groups prefixed AWS- are provisioned into Identity Center"
+mfa_policy: context-aware
+group_naming_convention: "AWS-<Purpose> (e.g. AWS-Engineering); mirrored here as kebab-case group files"

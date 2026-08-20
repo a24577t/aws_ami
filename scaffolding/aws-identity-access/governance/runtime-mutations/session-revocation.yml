@@ -1,0 +1,27 @@
+# EXAMPLE — seed contract; validate against the canonical schema in
+# aws-organization-governance/governance/schemas/ before adoption.
+schema_version: 1
+contract: session-revocation
+status: draft
+
+resource_owner: aws-identity-access
+execution_owner: aws-privileged-access
+scope: "Enterprise IAM roles under path /enterprise/ in member accounts"
+operation: >-
+  Attach a temporary deny policy conditioned on aws:TokenIssueTime to revoke all active
+  sessions of a role without altering its durable definition.
+approval_authority: security-operations
+incident_divergence:
+  supported: true
+  mechanism: >-
+    Runtime policy attachment; Terraform reconciliation of the affected role is suppressed
+    until release.
+maximum_duration: PT24H
+evidence:
+  - incident or change reference
+  - CloudTrail record of the policy attachment
+  - alert acknowledgement
+reconciliation: terraform
+release_condition: >-
+  Incident closed; revocation attachment removed through governed reconciliation and the role's
+  desired state re-confirmed.

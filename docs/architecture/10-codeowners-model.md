@@ -54,7 +54,7 @@ implementation.
 
 ## Cross-cutting rules
 
-- **Runtime-mutation contract files** (`governance/runtime-mutations/*.yaml`) are approved by the
+- **Runtime-mutation contract files** (`governance/runtime-mutations/*.yml`) are approved by the
   CODEOWNERS of the repository that owns the resource
   ([05-runtime-mutation-contracts.md](./05-runtime-mutation-contracts.md#authority-model)) —
   never solely by the executing repository.

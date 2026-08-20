@@ -1,0 +1,21 @@
+# EXCEPTIONAL IAM USER #1 — machine credentials.
+# A vendor batch-export integration that supports only static IAM access keys.
+# No console. Bounded, security-approved, recertified. Sign-in path: none
+# (programmatic only) — contrast with federated workforce access via the
+# AWS access portal.
+schema_version: 1
+name: svc-billing-export
+description: Nightly billing-data export to the ERP vendor (static-credential integration).
+owner: finance-operations
+justification: >-
+  ERP vendor's ingest agent supports only long-lived IAM access keys; SAML/OIDC
+  federation on their roadmap, migration tracked in FIN-2214. Until then this
+  service account is the only integration path.
+approved_by: security-engineering
+approval_ref: SEC-3977
+review_date: 2027-02-28
+permission_boundary: enterprise-default
+console_access: false
+access_keys_permitted: true
+policies: {}
+# Effective permissions come from the legacy-billing-operators IAM group.

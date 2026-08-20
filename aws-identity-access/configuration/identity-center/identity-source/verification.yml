@@ -1,0 +1,8 @@
+# Evidence that okta.yml matches the console-only reality.
+# Ownership/cadence: OD-08. Evidence destination: OD-23.
+schema_version: 1
+cadence_days: 90
+last_verified: null
+verified_by: null
+evidence_ref: null
+procedure: configuration/identity-center/bootstrap/procedures/

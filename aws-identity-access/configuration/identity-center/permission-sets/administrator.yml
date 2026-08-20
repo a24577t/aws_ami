@@ -1,0 +1,10 @@
+# Full administrative authority. Assigned only to cloud-admins, only where an
+# assignment file explicitly grants it; 1-hour sessions. This is DURABLE
+# standing access — emergency/elevated paths are aws-privileged-access.
+schema_version: 1
+name: administrator
+description: Full administrative access; standing assignment restricted to cloud-admins.
+owner: platform-engineering
+session_duration: PT1H
+managed_policies:
+  - arn:aws:iam::aws:policy/AdministratorAccess

@@ -1,0 +1,22 @@
+# EXAMPLE — replace at adoption. Boundaries validate against schemas/policy.schema.yml.
+schema_version: 1
+name: enterprise-default
+description: >-
+  Default permission boundary applied to enterprise roles (defaults.yml). Denies identity
+  self-escalation and organization-level mutation regardless of attached policies.
+owner: security-engineering
+document:
+  Version: "2012-10-17"
+  Statement:
+    - Sid: AllowWithinBoundary
+      Effect: Allow
+      Action: "*"
+      Resource: "*"
+    - Sid: DenyIdentitySelfEscalation
+      Effect: Deny
+      Action:
+        - iam:CreateUser
+        - iam:PutRolePermissionsBoundary
+        - iam:DeleteRolePermissionsBoundary
+        - organizations:*
+      Resource: "*"

@@ -1,0 +1,77 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "IAM Identity Center permission set"
+description: >-
+  A reusable access template provisioned into assigned accounts as an
+  AWSReservedSSO_* role (that role is an OUTPUT, never configuration).
+  Do not conflate a permission set with an IAM role: permission sets are
+  account-independent templates; roles are account-resident principals.
+type: object
+additionalProperties: false
+required: [schema_version, name, description, owner]
+properties:
+  schema_version: { const: 1 }
+  name:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9-]{1,30}$"
+    description: >-
+      Must equal the filename (without .yml). AWS limit is 32 chars. Reserved
+      runtime namespaces (defaults.yml reserved_namespaces, e.g. pa-*) are
+      rejected by the validator.
+  description: { type: string, minLength: 1 }
+  owner: { type: string, minLength: 1 }
+  session_duration:
+    type: string
+    pattern: "^PT([0-9]+H[0-9]+M|[0-9]+H|[0-9]+M)$"
+    description: "ISO-8601; AWS allows 1-12 hours. Inherits defaults.yml when omitted."
+  managed_policies:
+    type: array
+    maxItems: 10
+    items: { type: string, pattern: "^arn:aws:iam::aws:policy/.+" }
+  customer_managed_policies:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+          description: >-
+            Name of a customer-managed policy that must exist in every
+            assigned account (deployment prerequisite; validator warns when no
+            account under configuration/accounts/ defines it).
+        path: { type: string, pattern: "^/([a-z0-9-]+/)*$" }
+  permission_boundary:
+    type: ["string", "null"]
+    description: >-
+      Reference into configuration/boundaries/ (deployed to assigned accounts
+      as a customer-managed boundary) or null for none.
+  inline_policy:
+    type: ["object", "null"]
+    description: >-
+      The permission set's inline policy DOCUMENT, authored here — inline to
+      the permission set, provisioned into every assigned account. Never a
+      cross-directory reference.
+    required: [Version, Statement]
+    properties:
+      Version: { const: "2012-10-17" }
+      Statement:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [Effect]
+          properties:
+            Sid: { type: string, pattern: "^[A-Za-z0-9]+$" }
+            Effect: { enum: [Allow, Deny] }
+            Action: { type: ["string", "array"] }
+            NotAction: { type: ["string", "array"] }
+            Resource: { type: ["string", "array"] }
+            NotResource: { type: ["string", "array"] }
+            Condition: { type: object }
+  relay_state: { type: ["string", "null"] }
+  tags:
+    type: object
+    additionalProperties: { type: string }

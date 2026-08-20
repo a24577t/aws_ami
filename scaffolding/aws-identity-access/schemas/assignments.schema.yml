@@ -1,0 +1,48 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "aws-identity-access/schemas/assignments"
+title: "Identity Center account assignments (one file per OU/account)"
+description: >-
+  Standing assignments only. Runtime-created elevation grants (reserved namespaces) are outputs
+  of aws-privileged-access workflows and are never represented here.
+type: object
+additionalProperties: false
+required: [schema_version, ou, account, assignments]
+properties:
+  schema_version: { const: 1 }
+  ou:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+    description: "Must equal the parent directory name; validated against the org inventory."
+  account:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+    description: >-
+      Must equal the filename (without .yml). Account NAME only — the ID is resolved from the
+      org inventory contract (RD-06).
+  assignments:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [permission_set, principal_type, principal]
+      properties:
+        permission_set:
+          type: string
+          description: "Reference into identity-center/permission-sets/."
+        principal_type:
+          enum: [GROUP, USER]
+          description: "GROUP is the standard (RD-05); USER requires an exception block."
+        principal: { type: string, minLength: 1 }
+        exception:
+          type: object
+          additionalProperties: false
+          required: [justification, review_date, approved_by]
+          properties:
+            justification: { type: string, minLength: 10 }
+            review_date: { type: string, format: date }
+            approved_by: { type: string, minLength: 1 }
+      allOf:
+        - if:
+            properties: { principal_type: { const: USER } }
+          then:
+            required: [exception]

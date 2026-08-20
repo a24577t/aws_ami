@@ -1,0 +1,12 @@
+# Automation principal (shared identity domain): security-platform Lambda that
+# collects audit evidence across accounts by assuming security-audit roles
+# (role-to-role assumption; the far side is trust-profiles/cross-account-audit).
+schema_version: 1
+name: evidence-collector
+description: Security-platform automation; assumes security-audit roles in other accounts.
+owner: security-operations
+trust_profile: security-automation
+policies:
+  inline:
+    - evidence-collector-assume
+# permission_boundary, max_session_duration, path inherit defaults.yml

@@ -1,0 +1,13 @@
+# Third-party integration role: the vendor's SaaS SIEM assumes this role
+# (ExternalId-protected trust) to pull security telemetry. Enterprise-shared:
+# the capability serves every team's telemetry, so it lives here, not in a
+# workload repository.
+schema_version: 1
+name: vendor-siem-reader
+description: Read-only telemetry access for the vendor SIEM collector.
+owner: security-operations
+trust_profile: vendor-siem
+policies:
+  managed:
+    - arn:aws:iam::aws:policy/SecurityAudit
+max_session_duration: 3600

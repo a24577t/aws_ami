@@ -1,0 +1,9 @@
+schema_version: 1
+scope: account
+ou: security
+account: log-archive
+assignments:
+  - permission_set: security-audit
+    principal_type: GROUP
+    principal: security-analysts
+    description: Evidence and log review in the archive account.

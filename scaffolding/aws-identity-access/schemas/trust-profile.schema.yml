@@ -1,0 +1,53 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "aws-identity-access/schemas/trust-profile"
+title: "Named, reusable trust pattern"
+description: >-
+  Roles reference trust profiles by name; raw trust documents in role files are not permitted.
+  Trust is the highest-risk surface in this repository — profile changes require security
+  co-approval.
+type: object
+additionalProperties: false
+required: [schema_version, name, description, owner, trust]
+properties:
+  schema_version: { const: 1 }
+  name:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+    description: "Must equal the filename (without .yml)."
+  description: { type: string, minLength: 1 }
+  owner: { type: string, minLength: 1 }
+  trust:
+    type: object
+    required: [type]
+    properties:
+      type: { enum: [service, saml, oidc, cross-account] }
+      service_principals:
+        type: array
+        items: { type: string }
+      provider_url: { type: string }
+      audience: { type: string }
+      subject_patterns:
+        type: array
+        items: { type: string }
+      source_accounts:
+        type: array
+        items:
+          type: string
+          pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+          description: "Account NAMES, resolved via the org inventory (RD-06) — never IDs."
+      conditions:
+        type: object
+        description: "Additional IAM condition block merged into the rendered trust policy."
+    allOf:
+      - if:
+          properties: { type: { const: oidc } }
+        then:
+          required: [provider_url, audience, subject_patterns]
+      - if:
+          properties: { type: { const: cross-account } }
+        then:
+          required: [source_accounts]
+      - if:
+          properties: { type: { const: service } }
+        then:
+          required: [service_principals]

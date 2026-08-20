@@ -1,0 +1,8 @@
+schema_version: 1
+name: finance-analysts
+description: FinOps; billing administration in production accounts and read-only across nonproduction.
+owner: finance-operations
+source:
+  provider: okta
+  group: AWS-Finance-Analysts
+  sync: scim

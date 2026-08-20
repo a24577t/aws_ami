@@ -1,0 +1,28 @@
+# Repository defaults — single-level merge (defaults -> resource).
+# Access-granting fields (trust_profile, policies) are never defaultable.
+schema_version: 1
+
+role_defaults:
+  permission_boundary: enterprise-default
+  max_session_duration: 3600
+  path: /enterprise/
+
+permission_set_defaults:
+  session_duration: PT4H
+
+tags:
+  managed-by: aws-identity-access
+
+# AWS-owned/generated roles: never represented in this repository, never reconciled.
+excluded_role_patterns:
+  - "AWSServiceRoleFor*"          # service-linked roles
+  - "/aws-service-role/*"         # service-linked role path
+  - "AWSReservedSSO_*"            # generated artifacts of permission sets (outputs)
+  - "AWSControlTower*"            # Control Tower-managed, where present (OD-01)
+  - "stacksets-exec-*"            # StackSet execution roles owned by org-governance baselines
+
+# Runtime-owned namespaces (aws-privileged-access outputs). Configuration defining
+# resources in these namespaces is rejected by validation.
+reserved_namespaces:
+  permission_sets:
+    - "PA-*"

@@ -1,0 +1,9 @@
+# EXAMPLE — replace at adoption.
+# Evidence that desired-configuration.yml matches the console-only reality.
+# Cadence ownership: OD-08 (docs/architecture/11-decision-register.md).
+schema_version: 1
+cadence_days: 90
+last_verified: null
+verified_by: null
+evidence_ref: null
+procedure: ../../../bootstrap/procedures/

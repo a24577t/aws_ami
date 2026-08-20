@@ -1,0 +1,14 @@
+# EXAMPLE — replace at adoption. Exceptional IAM user: mandatory justification + review_date;
+# credential material is never represented in Git.
+schema_version: 1
+name: svc-legacy-billing
+description: Legacy billing export service account.
+owner: finance-platform
+justification: >-
+  Vendor batch export supports only static IAM credentials; role migration tracked in
+  TICKET-123.
+review_date: 2026-11-30
+console_access: false
+access_keys_permitted: true
+groups:
+  - legacy-billing-operators
