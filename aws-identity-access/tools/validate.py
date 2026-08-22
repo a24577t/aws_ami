@@ -126,7 +126,6 @@ ROUTES = [
     (re.compile(r"^configuration/identity-center/groups/[^/]+\.yml$"), "group"),
     (re.compile(r"^configuration/identity-center/permission-sets/[^/]+\.yml$"), "permission-set"),
     (re.compile(r"^configuration/identity-center/assignments/[^/]+/[^/]+\.yml$"), "assignment"),
-    (re.compile(r"^configuration/trust-profiles/[^/]+\.yml$"), "trust-profile"),
     (re.compile(r"^configuration/boundaries/[^/]+\.yml$"), "policy"),
     (re.compile(r"^configuration/accounts/[^/]+/roles/[^/]+\.yml$"), "role"),
     (re.compile(r"^configuration/accounts/[^/]+/policies/[^/]+\.yml$"), "policy"),
@@ -238,8 +237,6 @@ class Validator:
             self.check_role(data, rel, parts)
         elif kind == "permission-set":
             self.check_permission_set(data, rel)
-        elif kind == "trust-profile":
-            self.check_trust_profile(data, rel)
         elif kind == "policy":
             self.check_policy(data, rel)
         elif kind == "iam-user":
@@ -304,9 +301,7 @@ class Validator:
             if fnmatch.fnmatch(name, pat):
                 self.err("E-EXCL", rel,
                          f"role '{name}' matches excluded AWS-owned pattern '{pat}'")
-        tp = data.get("trust_profile")
-        if tp and not self.exists(f"configuration/trust-profiles/{tp}.yml"):
-            self.err("E-REF", rel, f"trust_profile '{tp}' does not resolve")
+        self.check_trust_policy(data.get("trust_policy") or {}, rel)
         pb = data.get("permission_boundary")
         if isinstance(pb, str) and not self.exists(f"configuration/boundaries/{pb}.yml"):
             self.err("E-REF", rel, f"permission_boundary '{pb}' does not resolve")
@@ -336,8 +331,7 @@ class Validator:
                           f"customer-managed policy '{pol}' is not defined in any account "
                           "(deployment prerequisite in every assigned account)")
 
-    def check_trust_profile(self, data, rel):
-        trust = data.get("trust") or {}
+    def check_trust_policy(self, trust, rel):
         for i, src in enumerate(trust.get("sources", []) or []):
             if not isinstance(src, dict):
                 continue

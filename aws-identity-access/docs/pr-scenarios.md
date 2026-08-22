@@ -50,23 +50,22 @@ the revert deploys.
 
 ```diff
 + configuration/accounts/shared-services/roles/security-audit.yml
-    trust_profile: cross-account-audit          # same profile: only evidence-collector may assume
+    trust_policy:                               # inline: only evidence-collector may assume
     policies.managed: [arn:aws:iam::aws:policy/SecurityAudit]
 ~ configuration/accounts/security-tooling/policies/evidence-collector-assume.yml
     (no change needed — the grant targets role/enterprise/security-audit in every account
      by path convention; noted in the PR description for the reviewer)
 ```
 
-**Validation:** schema ✓; `cross-account-audit` resolves ✓; its `sources[].role`
+**Validation:** schema ✓; the inline `trust_policy.sources[].role`
 (`evidence-collector` in `security-tooling`) resolves ✓. The boundary is inherited from
 `defaults.yml` (`enterprise-default`) — a merge-time behavior, not a validator check; the
 reviewer confirms it (the guide's "grants by absence" rule).
 
 **Reviewers:** `@org/identity-platform` (role file). Note what does NOT trigger: the trust
-profile itself didn't change, so security co-approval isn't forced — the *allowed assumers*
-were already governed. Widening the assumers (editing `cross-account-audit`) WOULD pull in
-`@org/security-engineering`, and the reviewer guide tells them to grep the profile's blast
-radius (now two roles carry it).
+role file always pulls in `@org/security-engineering`, so its permissions and allowed assumers
+are reviewed together. Widening an allowed assumer affects only this role; equivalent trust in
+another role remains unchanged and must be edited explicitly.
 
 **Deployment effect:** a new `security-audit` role in `shared-services`, assumable only by
 `evidence-collector` from `security-tooling` — role-to-role assumption, no human principal.

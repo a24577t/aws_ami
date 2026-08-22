@@ -4,10 +4,10 @@ description: >-
   An account-resident principal owned by this repository because it is an
   enterprise/shared capability (workload-coupled roles stay in workload
   repositories — see docs/boundaries-and-counterexamples.md). Trust is always
-  a trust-profile reference; raw trust documents are rejected.
+  a complete inline trust policy; reusable trust references are rejected.
 type: object
 additionalProperties: false
-required: [schema_version, name, description, owner, trust_profile]
+required: [schema_version, name, description, owner, trust_policy]
 properties:
   schema_version: { const: 1 }
   name:
@@ -16,10 +16,68 @@ properties:
     description: "Must equal the filename (without .yml)."
   description: { type: string, minLength: 1 }
   owner: { type: string, minLength: 1 }
-  trust_profile:
-    type: string
-    pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
-    description: "Reference into configuration/trust-profiles/."
+  trust_policy:
+    type: object
+    additionalProperties: false
+    required: [type]
+    description: >-
+      Complete trust intent for this role. It is repeated rather than
+      referenced so a change cannot silently fan out to unrelated roles.
+    properties:
+      type: { enum: [service, saml, oidc, cross-account] }
+      service_principals:
+        type: array
+        minItems: 1
+        items: { type: string, pattern: "^[a-z0-9.-]+\\.amazonaws\\.com$" }
+      saml_provider: { type: string, minLength: 1 }
+      provider_url:
+        type: string
+        pattern: "^[a-z0-9][a-z0-9./_-]+$"
+      audience: { type: string, minLength: 1 }
+      subject_patterns:
+        type: array
+        minItems: 1
+        items: { type: string, minLength: 8 }
+      sources:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          properties:
+            account:
+              type: string
+              pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+            role:
+              type: string
+              pattern: "^[a-z0-9][a-z0-9-]{1,62}$"
+            external_account_id:
+              type: string
+              pattern: "^[0-9]{12}$"
+            external_id: { type: string, minLength: 8 }
+      conditions:
+        type: object
+    allOf:
+      - if:
+          properties: { type: { const: service } }
+          required: [type]
+        then:
+          required: [service_principals]
+      - if:
+          properties: { type: { const: saml } }
+          required: [type]
+        then:
+          required: [saml_provider]
+      - if:
+          properties: { type: { const: oidc } }
+          required: [type]
+        then:
+          required: [provider_url, audience, subject_patterns]
+      - if:
+          properties: { type: { const: cross-account } }
+          required: [type]
+        then:
+          required: [sources]
   policies:
     type: object
     additionalProperties: false

@@ -20,7 +20,7 @@ EXPECTED_INVALID = {
     "examples/invalid/configuration/identity-center/assignments/security/security-tooling.yml": "E-SCHEMA",
     "examples/invalid/configuration/identity-center/permission-sets/pa-emergency-admin.yml": "E-NS-RESERVED",
     "examples/invalid/configuration/accounts/security-tooling/policies/evidence-restricted.yml": "E-ID-LITERAL",
-    "examples/invalid/configuration/accounts/shared-services/roles/rogue-admin.yml": "E-SCHEMA",
+    "examples/invalid/configuration/accounts/shared-services/roles/rogue-admin.yml": "E-TRUST-WILDCARD",
     "examples/invalid/configuration/accounts/legacy-billing/users/svc-old-integration.yml": "E-EXP-EXPIRED",
     "examples/invalid/configuration/identity-center/groups/data-team.yml": "E-NAME",
     "examples/invalid/configuration/accounts/shared-services/policies/do-anything.yml": "E-POLICY-WIDE",

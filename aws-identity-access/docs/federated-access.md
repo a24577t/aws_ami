@@ -60,4 +60,4 @@ validator's reference checks guarantee every name in that chain resolves.
   is what a group is *entitled to*, which is exactly what security review should gate.
 - **More access than your groups grant** is an elevation → `aws-privileged-access`.
 - **Non-humans** (CI, vendors, automation) never use this path — they get roles under
-  `configuration/accounts/<account>/roles/` with explicit trust profiles.
+  `configuration/accounts/<account>/roles/` with an explicit trust policy in every role.

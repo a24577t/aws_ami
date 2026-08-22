@@ -12,7 +12,6 @@ JSON Schema (draft 2020-12 subset, authored in YAML) for every governed configur
 | `configuration/identity-center/groups/*.yml` | `group.schema.yml` | group |
 | `configuration/identity-center/permission-sets/*.yml` | `permission-set.schema.yml` | permission-set |
 | `configuration/identity-center/assignments/<ou>/*.yml` | `assignment.schema.yml` | assignment |
-| `configuration/trust-profiles/*.yml` | `trust-profile.schema.yml` | trust-profile |
 | `configuration/boundaries/*.yml` | `policy.schema.yml` | policy (boundaries are managed policies) |
 | `configuration/accounts/<account>/roles/*.yml` | `role.schema.yml` | role |
 | `configuration/accounts/<account>/policies/*.yml` | `policy.schema.yml` | policy |
@@ -24,7 +23,7 @@ validate against the canonical schema owned by `aws-organization-governance`
 (`governance/schemas/`). The validator parse-checks them only.
 
 Schemas express structural policy (RD-05's USER-exception rule lives in
-`assignment.schema.yml`, not in a linter). Reference *resolution* — trust profiles, boundaries,
+`assignment.schema.yml`, not in a linter). Reference *resolution* — boundaries,
 policies, groups, permission sets, inventory names — is the validator's job
 (`tools/README.md`). Schema changes are enforcement changes: this directory carries the
 repository's strictest CODEOWNERS set.

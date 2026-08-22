@@ -7,7 +7,7 @@
 # file is replaced by the consumed organization inventory; the consumption
 # model (tracking vs. pinned) is an open decision (OD-21).
 #
-# Outside third-party trust data (external_account_id in trust profiles),
+# Outside third-party trust data (external_account_id in role trust policies),
 # this is the ONLY file in this repository permitted to contain account IDs:
 # it stands in for the single name->ID binding owned by the org repository.
 # All IDs below are fake.

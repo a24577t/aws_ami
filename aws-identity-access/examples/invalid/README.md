@@ -11,7 +11,7 @@ skips this tree entirely.
 | `configuration/identity-center/assignments/security/security-tooling.yml` | USER principal without the mandatory exception block (RD-05) | `E-SCHEMA` |
 | `configuration/identity-center/permission-sets/pa-emergency-admin.yml` | Defines a permission set in the runtime-owned reserved namespace (`pa-*`) | `E-NS-RESERVED` |
 | `configuration/accounts/security-tooling/policies/evidence-restricted.yml` | A raw 12-digit account ID copied into downstream configuration (RD-06) | `E-ID-LITERAL` |
-| `configuration/accounts/shared-services/roles/rogue-admin.yml` | Raw trust document in a role file instead of a trust-profile reference | `E-SCHEMA` |
+| `configuration/accounts/shared-services/roles/rogue-admin.yml` | OIDC trust subject starts with a wildcard | `E-TRUST-WILDCARD` |
 | `configuration/accounts/legacy-billing/users/svc-old-integration.yml` | Expired `review_date` — recertification lapsed | `E-EXP-EXPIRED` |
 | `configuration/identity-center/groups/data-team.yml` | Filename does not equal the resource `name` (path rule) | `E-NAME` |
 | `configuration/accounts/shared-services/policies/do-anything.yml` | Allow `*`/`*` in an ordinary account policy — that shape is legitimate only in a permission boundary | `E-POLICY-WIDE` |

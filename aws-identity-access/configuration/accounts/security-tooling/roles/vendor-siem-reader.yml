@@ -6,7 +6,14 @@ schema_version: 1
 name: vendor-siem-reader
 description: Read-only telemetry access for the vendor SIEM collector.
 owner: security-operations
-trust_profile: vendor-siem
+trust_policy:
+  type: cross-account
+  sources:
+    - external_account_id: "999999999999"
+      external_id: siem-7f3a9c2e-example
+  conditions:
+    Bool:
+      "aws:SecureTransport": "true"
 policies:
   managed:
     - arn:aws:iam::aws:policy/SecurityAudit

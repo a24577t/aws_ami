@@ -61,11 +61,11 @@ from deleting runtime grants — that something should be a dispositioned archit
 The real mechanism (pinned artifact? generated file? submodule?) changes CI reproducibility and
 the deferred-activation flow (does activation require any PR here at all? — this example says no).
 
-**Q6 — Trust profiles and boundary placement vs. doc wording.** 01-repository-boundaries says
-boundaries are "co-located with the roles they bound", while this example (and the scaffold)
-centralizes `boundaries/` and `trust-profiles/` for CODEOWNERS concentration. If "co-located"
-means same-repo (preserving one-PR atomicity), the docs should say so; if same-directory, this
-layout violates it deliberately and the trade-off (security review concentration) should win.
+**Q6 — Trust policy placement — resolved for this prototype.** Every role now carries its
+complete `trust_policy` directly. Trust is deliberately not deduplicated: a reviewer sees the
+role's permissions and all allowed assumers in one file, and editing one role cannot silently
+change another role's trust. Boundaries remain reusable ceilings in `boundaries/`; same-repository
+co-governance preserves an atomic PR.
 
 **Q7 — The defaults layer.** `defaults.yml` is not doc-authorized. Its value (uniform boundary,
 session ceilings) is real; its risk (invisible effective config) is the classic one. If kept:

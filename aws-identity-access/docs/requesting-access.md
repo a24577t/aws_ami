@@ -25,8 +25,8 @@ I need...
 │       (membership itself is managed in Okta, never here)
 │
 ├── ...a role for automation/integration shared across teams
-│     → a ROLE + TRUST PROFILE (+ policy): configuration/accounts/<account>/roles/,
-│       configuration/trust-profiles/
+│     → a ROLE with inline TRUST POLICY (+ permissions): configuration/accounts/<account>/roles/,
+│       with `trust_policy` directly in the role file
 │
 ├── ...a role for one workload only
 │     → NOT HERE — your workload repository (docs/boundaries-and-counterexamples.md)

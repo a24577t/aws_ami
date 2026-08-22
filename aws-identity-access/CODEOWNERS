@@ -13,7 +13,7 @@
 /configuration/defaults.yml                              @org/identity-platform @org/security-engineering
 
 # Security co-approval — who-can-assume and ceiling surfaces
-/configuration/trust-profiles/                           @org/identity-platform @org/security-engineering
+/configuration/accounts/*/roles/                        @org/identity-platform @org/security-engineering
 /configuration/boundaries/                               @org/identity-platform @org/security-engineering
 /configuration/identity-center/identity-source/          @org/identity-platform @org/security-engineering
 /configuration/identity-center/bootstrap/                @org/identity-platform @org/security-engineering

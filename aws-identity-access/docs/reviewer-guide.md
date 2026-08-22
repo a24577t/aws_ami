@@ -46,12 +46,12 @@ practice* than a bounded 1-hour operator grant that looks scarier in the diff.
 - Any new set: grep `assignments/` — an unassigned permission set is dead weight; an immediately
   broadly-assigned one deserves scrutiny.
 
-**`trust-profiles/**` (@org/identity-platform + @org/security-engineering)**
+**`accounts/*/roles/**` (@org/identity-platform + @org/security-engineering)**
 - This is *who can become a role*. Check: OIDC subjects pinned (no wildcards — CI backstops),
   cross-account sources are names (internal) or `external_account_id` + mandatory `external_id`
   (third party), service principals are the narrow set needed.
-- A trust-profile change fans out to every role referencing it: grep `trust_profile:` for the
-  profile name and review the blast radius, not just the diff.
+- Trust is deliberately repeated in each role. Review `trust_policy` together with the role's
+  permissions; a trust change affects only the role in that file.
 - Trust is only half of every role-to-role pair — also review the *outbound* side: grep
   `sts:AssumeRole` in `accounts/*/policies/` and check each Resource wildcard carries the
   `aws:ResourceOrgID` condition (without it, `arn:aws:iam::*` means every AWS account on earth).

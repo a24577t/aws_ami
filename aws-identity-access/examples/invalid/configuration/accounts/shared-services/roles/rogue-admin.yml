@@ -1,17 +1,16 @@
-# INVALID — expected: E-SCHEMA
-# Raw trust document inline in a role file. Roles MUST reference a named trust
-# profile; trust documents are concentrated in configuration/trust-profiles/
-# under security co-approval.
+# INVALID - expected: E-TRUST-WILDCARD
+# Each role carries its own trust policy, but this OIDC subject starts with a
+# wildcard and could match repositories outside the intended boundary.
 schema_version: 1
 name: rogue-admin
-description: Role attempting to carry its own trust policy.
+description: Role with an unsafe OIDC trust subject.
 owner: platform-engineering
-trust:
-  Version: "2012-10-17"
-  Statement:
-    - Effect: Allow
-      Principal: { AWS: "*" }
-      Action: sts:AssumeRole
+trust_policy:
+  type: oidc
+  provider_url: token.actions.githubusercontent.com
+  audience: sts.amazonaws.com
+  subject_patterns:
+    - "*:ref:refs/heads/main"
 policies:
   managed:
     - arn:aws:iam::aws:policy/AdministratorAccess

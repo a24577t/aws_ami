@@ -20,7 +20,7 @@ python tools/test_validate.py         # executable proof: examples and schemas a
    `inventory/organization-inventory.fixture.yml`. Absent names **fail** (`E-INV-UNKNOWN`);
    `status: requested` names **pass with a deferred warning** (`W-INV-DEFERRED`) and are never
    reported as invalid (RD-08).
-4. **Reference integrity** — trust profiles, boundaries, inline policies, group principals,
+4. **Reference integrity** — boundaries, inline policies, group principals,
    permission sets, IAM-group members, role-to-role trust targets.
 5. **Reserved namespaces** — no configuration in runtime-owned namespaces (`pa-*`).
 6. **Exclusions** — no representation of AWS-owned/generated principals
@@ -28,7 +28,7 @@ python tools/test_validate.py         # executable proof: examples and schemas a
 7. **Exception hygiene** — every `review_date` (IAM users/groups, USER-principal assignments,
    boundary exceptions) must be unexpired; expired dates fail CI.
 8. **ID scan** — no raw 12-digit account IDs outside the inventory fixture
-   (`external_account_id` in trust profiles is third-party data and exempt).
+   (`external_account_id` in inline role trust policies is third-party data and exempt).
 9. **Trust hygiene** — cross-account sources well-formed (`external_id` mandatory with external
    accounts), no wildcard-leading OIDC subjects.
 

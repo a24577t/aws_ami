@@ -1,5 +1,5 @@
 # Repository defaults — single-level deterministic merge (defaults -> resource).
-# Access-granting fields (trust_profile, policies, assignments) are NEVER defaultable;
+# Access-granting fields (trust_policy, policies, assignments) are NEVER defaultable;
 # that is enforced structurally: this file's schema admits no such keys.
 # NOTE: the defaults layer itself is an illustrative convention, not yet a
 # dispositioned architecture rule — see REVIEW.md Q7.

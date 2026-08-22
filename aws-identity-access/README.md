@@ -52,7 +52,6 @@ aws-identity-access/
 │   │   ├── permission-sets/                 ← read-only, developer, billing, security-audit,
 │   │   │                                      production-operator, administrator
 │   │   └── assignments/<ou>/                ← standing assignments, one file per target
-│   ├── trust-profiles/              ← every way a role may be assumed (security co-approved)
 │   ├── boundaries/                  ← permission boundaries incl. the elevation ceiling
 │   └── accounts/<account-name>/     ← account-resident IAM (names match the org inventory)
 │       ├── roles/  ├── policies/  ├── users/  └── groups/
@@ -69,14 +68,14 @@ aws-identity-access/
    multi-account/OU scopes; they hold N grants for one target.)
 2. **Names, never IDs** (RD-06): accounts/OUs/Regions are referenced by inventory name; the
    name→ID binding lives only in the organization inventory. The single exception:
-   `external_account_id` in a trust profile is *third-party* data.
+   `external_account_id` in an inline role trust policy is *third-party* data.
 3. **Deferred, never invalid** (RD-08): a reference to a `status: requested` account passes
    validation with a warning and deploys automatically once the account activates —
    see [the sandbox assignment](configuration/identity-center/assignments/nonproduction/sandbox-data-science.yml).
 4. **Group principals** (RD-05): standing assignments use groups; the one USER-principal example
    is an explicit exception with justification, security approval, and expiry.
-5. **Trust is concentrated**: roles may not carry raw trust documents; every way a role can be
-   assumed lives in `trust-profiles/` under security co-approval.
+5. **Trust is local and explicit**: every role carries its complete `trust_policy` directly.
+   Role changes require security co-approval, so reviewers see permission and trust together.
 6. **Exceptions are data**: IAM users/groups and USER assignments carry owner, justification,
    approval, and a review date that CI enforces.
 7. **Durable ≠ temporary** (RD-07): delegation and elevation *definitions and ceilings* may live
